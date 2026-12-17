@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BizCon 2026: I have an idea</title><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Exo+2:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--amber:#ffb45c;--coral:#f26a3d;--teal:#35e0c2;--ink:#0a0d1f;--w:150px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 16px;color:#f4f2ff;font:16px/1.5 'Exo 2',sans-serif;background:linear-gradient(#070a18,#141334 55%,#2c1740) fixed;overflow-x:hidden}
+#world,#cast{position:fixed}#world{inset:0;width:100%;height:100%}
+.rise{transform:translateY(420px);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}.ready .rise{transform:none}
+.tw{animation:tw 2.6s ease-in-out infinite alternate}@keyframes tw{to{opacity:.15}}
+#cast{left:50%;bottom:2vh;width:min(100vw,820px);height:80vh;transform:translate(-50%,110%);transition:transform 1.3s cubic-bezier(.22,1,.36,1)}.ready #cast{transform:translateX(-50%)}
+g,.fade{transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity .7s}
+#me{transform:translate(300px,460px)}.go #me{transform:translate(222px,460px)}
+#bz{transform:translate(760px,460px);opacity:0}.go #bz{transform:translate(345px,460px);opacity:1}
+.whisper #lean{transform:rotate(10deg)}.whisper #bzhead{transform:rotate(-8deg)}
+#armUp,#say,#bulb{opacity:0}.whisper #armUp,.whisper #say,.whisper #bulb{opacity:1}.whisper #armDown{opacity:0}
+.breathe{animation:breathe 3.5s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-2px)}}
+.leg{transform-origin:0 -165px}.walk .leg{animation:step .4s ease-in-out infinite alternate}.walk .leg+.leg{animation-direction:alternate-reverse}@keyframes step{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.freeze #cast *,.freeze #world *{animation-play-state:paused!important}
+#brand{position:fixed;left:22px;top:18px;width:var(--w);height:calc(var(--w)*.9);z-index:3;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+#brand img{width:100%;animation:wipe 1s 1.2s both}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#brand svg{position:absolute;inset:0;overflow:visible}#brand path{stroke-dasharray:1 2;animation:draw 2.1s .15s ease-in-out both}@keyframes draw{0%{stroke-dashoffset:1}45%,52%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.05}}
+.intro #brand{transform:translate(calc(50vw - 22px - var(--w)/2),calc(50vh - 18px - var(--w)*.45)) scale(2)}
+button{border:0;cursor:pointer;font:14px Michroma,sans-serif}
+#start,#send,#close{padding:16px 32px;border-radius:40px;background:linear-gradient(100deg,var(--amber),var(--coral));color:var(--ink)}button:disabled{opacity:.55}
+#start{position:fixed;left:50%;bottom:4vh;z-index:2;transform:translateX(-50%);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}.ready #start{opacity:1;pointer-events:auto}.ready.go #start{opacity:0;pointer-events:none}
+#send{width:100%}#know{display:block;margin:8px auto 0;padding:8px;background:none;color:var(--teal)}
+form{position:relative;z-index:2;width:100%;max-width:440px;padding:28px;border-radius:26px;background:#14183a80;border:1px solid #35e0c240;border-top-color:var(--teal);backdrop-filter:blur(9px) saturate(130%);-webkit-backdrop-filter:blur(9px) saturate(130%);box-shadow:0 30px 70px #000a;opacity:0;visibility:hidden;transform:translateY(40px) scale(.96);transition:opacity .9s,transform .9s,visibility .9s}
+.done form{opacity:1;visibility:visible;transform:none}
+h1,h2{font:400 18px Michroma,sans-serif;text-align:center;margin:0 0 18px}
+input[type=text]{width:100%;margin-bottom:10px;padding:13px 16px;border-radius:12px;border:1px solid #ffffff2b;background:#070a18a8;color:#fff;font:inherit}
+.drop{position:relative;display:block;border:1.5px dashed #35e0c299;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#070a1880;word-break:break-word}.drop b{display:block}.drop small{color:#bdb9dc}.drop input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+:focus-visible,.drop:focus-within{outline:2px solid var(--teal)}
+#msg{color:var(--amber);min-height:1.5em;margin:6px 0 0;text-align:center}#prev{display:none}
+dialog{max-width:420px;width:calc(100% - 32px);padding:26px;border-radius:22px;background:#14183a;color:#f4f2ff;border:1px solid var(--teal)}dialog::backdrop{background:#000a}dialog li{margin-bottom:8px}#close{display:block;margin:auto}
+@media(max-width:760px){:root{--w:92px}body{padding-top:112px}#brand{left:14px;top:14px}.intro #brand{transform:translate(calc(50vw - 14px - var(--w)/2),calc(50vh - 14px - var(--w)*.45)) scale(2.4)}#cast{height:70vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body class="intro">
+<svg id="world" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div id="brand"><img src="logo.png" alt="BizCon"><svg viewBox="0 0 90 81"><path pathLength="1" d="M-30 70L0 48L18 60L42 30L56 42L118 2" fill="none" stroke="#35e0c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<svg id="cast" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A founder whispering an idea to BizCon">
+<defs><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#e8b48f"/><stop offset="1" stop-color="#b9795a"/></linearGradient><linearGradient id="jk" x2="1"><stop stop-color="#e2703f"/><stop offset="1" stop-color="#8f3521"/></linearGradient><linearGradient id="suit" x2="1"><stop stop-color="#34406e"/><stop offset=".5" stop-color="#242d54"/><stop offset="1" stop-color="#141a36"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff0b8"/><stop offset=".35" stop-color="#ffc85c" stop-opacity=".65"/><stop offset="1" stop-color="#ffc85c" stop-opacity="0"/></radialGradient></defs>
+<g id="me"><ellipse rx="46" ry="6" fill="#0009"/><g id="lean"><g class="breathe">
+<g class="leg"><path d="M-20-168H4L-8-10H-24Z" fill="#20243f"/><path d="M-26-14h19l17 8v6h-37z" fill="#e9e7f2"/></g><g class="leg"><path d="M-6-168H20L19-10H2Z" fill="#2b3052"/><path d="M1-14h19l18 8v6H1z" fill="#fff"/></g>
+<path d="M-12-262C-32-254-31-215-24-160H23C24-195 31-240 14-260Z" fill="url(#jk)"/><path d="M-4-262L5-235L14-261Z" fill="#f4f2ff"/><path d="M5-235L3-162" stroke="#6d2616" stroke-width="2"/>
+<g id="armDown" class="fade"><path d="M-6-248Q-18-205-10-168" stroke="#a84428" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="-9" cy="-156" rx="6" ry="10" fill="url(#skin)"/></g>
+<path d="M-8-272h15v14Q0-252-8-260Z" fill="url(#skin)"/><path d="M-19-298C-20-326 23-329 23-303L28-290L22-288L23-283L20-280L22-276Q19-267 7-269Q-13-270-19-298Z" fill="url(#skin)"/><path d="M-21-290C-31-324-6-336 14-329Q28-326 25-309Q12-314 3-312Q2-300-6-297L-9-279Q-19-282-21-290Z" fill="#1d1010"/><ellipse cx="-4" cy="-294" rx="4" ry="6" fill="#c98663"/><path d="M11-302l10-1M14-297h5M15-277h6" stroke="#3a1b12" stroke-width="2" stroke-linecap="round"/>
+<g id="armUp" class="fade"><path d="M-4-246L30-218L33-258" stroke="#a84428" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M28-262Q27-285 36-288Q42-278 40-262Z" fill="url(#skin)"/></g></g></g></g>
+<g id="bz"><ellipse rx="62" ry="7" fill="#0009"/><g class="breathe">
+<g class="leg"><path d="M-30-160H-1L-8-10H-27Z" fill="#1c2344"/><path d="M-29-12h22l2 12h-33q0-10 9-12z" fill="#0b0b12"/></g><g class="leg"><path d="M1-160H30L27-10H8Z" fill="#242d54"/><path d="M7-12h22q9 2 9 12H5z" fill="#0b0b12"/></g>
+<path d="M-13-265Q-40-260-46-245L-35-152Q0-143 35-152L46-245Q40-260 13-265Z" fill="url(#suit)"/><path d="M-13-265L0-205L13-265Z" fill="#f6f5fb"/><path d="M-4-260h8l-2 8l5 35l-7 12l-7-12l5-35z" fill="#35e0c2"/><path d="M-13-265L-24-240L-15-236L0-200M13-265L24-240L15-236L0-200" stroke="#56639a" stroke-width="2" fill="none"/><circle cy="-188" r="3" fill="#0b0b12"/>
+<path d="M14-222l6-9l5 6l5-8l2 11z" fill="#35e0c2"/><image href="logo.png" x="-34" y="-231" width="22" height="20"/>
+<path d="M-40-244Q-56-200-48-160M40-244Q56-200 52-152" stroke="url(#suit)" stroke-width="16" stroke-linecap="round" fill="none"/><ellipse cx="-47" cy="-147" rx="6" ry="10" fill="url(#skin)"/>
+<path d="M45-136v-9h16v9" stroke="#8a5a30" stroke-width="4" fill="none"/><rect x="26" y="-136" width="56" height="42" rx="5" fill="#6b3a22"/><image href="logo.png" x="39" y="-132" width="32" height="30"/><ellipse cx="53" cy="-144" rx="8" ry="7" fill="url(#skin)"/>
+<g id="bzhead" style="transform-origin:0 -265px"><path d="M-9-282h18v18Q0-254-9-264Z" fill="#b9795a"/><ellipse cx="-22" cy="-299" rx="5" ry="8" fill="#d59b78"/><ellipse cx="22" cy="-299" rx="5" ry="8" fill="#c98663"/><path d="M-22-309C-22-333 22-333 22-309L20-290Q16-272 0-268Q-16-272-20-290Z" fill="url(#skin)"/><path d="M-23-301C-30-335-4-341 14-336Q28-331 23-301L19-315Q4-312-9-321Q-12-313-20-311Z" fill="#160d12"/>
+<g fill="#35e0c215" stroke="#0b0b12" stroke-width="2"><rect x="-18" y="-306" width="15" height="11" rx="4"/><rect x="3" y="-306" width="15" height="11" rx="4"/></g><path d="M-3-302h6M-17-310q7-4 13-1M4-311q7-3 13 1M0-298l-2 10h5M-8-279q8 5 16-1" stroke="#3a1b12" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-12-300h3M9-300h3" stroke="#140a0a" stroke-width="3" stroke-linecap="round"/></g></g></g>
+<g id="say" class="fade" fill="none" stroke="#35e0c2" stroke-width="2" stroke-linecap="round"><path d="M304 180q4 7 0 14M311 176q8 11 0 22"/></g>
+<g id="bulb" class="fade" transform="translate(312 92)"><circle r="68" fill="url(#glow)"/><path d="M-8 12C-8 3-17 0-17-12A17 17 0 0 1 17-12C17 0 8 3 8 12Z" fill="#ffe08a"/><path d="M-7 17H7M-5 22H5" stroke="#c9cbe0" stroke-width="3" stroke-linecap="round"/><path d="M-5 10V-4l5-6l5 6v14M0-42v-9M-25-32l-7-7M25-32l7-7M-31-10h-10M31-10h10" stroke="#ffb45c" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+</svg>
+<button id="start">I have an idea</button>
+<form id="f" novalidate><h1>Tell BizCon your idea</h1>
+<input type="text" id="team" maxlength="60" placeholder="Team name" aria-label="Team name">
+<input type="text" id="leader" maxlength="60" placeholder="Team leader’s name" aria-label="Team leader name">
+<label class="drop"><b id="t1">Upload pitch deck</b><small>.ppt or .pptx only, no PDF, up to 50 MB</small><input type="file" id="deck" accept=".ppt,.pptx"></label>
+<label class="drop"><b id="t2">Upload video</b><small>Vertical 1080 × 1920, under 61 seconds, MP4 or MOV, up to 200 MB</small><input type="file" id="video" accept="video/mp4,video/quicktime"></label>
+<video id="prev" muted playsinline></video><button id="send">Submit my idea</button><button type="button" id="know">Know rules</button><p id="msg" role="status"></p></form>
+<dialog id="rules"><h2>BizCon 2026 rules</h2><ul><li>Teams of 2 to 4 members.</li><li>Entry fee: duo ₹299, trio ₹349, squad ₹399.</li><li>Prize pool: ₹50,000. Event date: 19 December 2026.</li><li>Pitch deck: .ppt or .pptx only, no PDF, up to 50 MB.</li><li>Video: vertical 1080 × 1920, under 61 seconds, MP4 or MOV, up to 200 MB.</li><li>Submit the deck and video together.</li></ul><button id="close">Got it</button></dialog>
+<script>
+const SCRIPT_URL='';
+const CHUNK=8*1048576,$=i=>document.getElementById(i),files={},done=new Set(),B=document.body.classList;
+const team=()=>$('team').value.trim(),leader=()=>$('leader').value.trim();
+const progress=p=>$('msg').textContent='Uploading: '+Math.round(p*100)+'%';
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),rise=(d,s)=>'<g class="rise" style="transition-delay:'+d+'s">'+s+'</g>';
+const line=(c,y)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" opacity=".55" points="'+R(13,i=>i*100+','+(y-i*18-i%3*24)+' ')+'"/>';
+$('world').innerHTML=R(36,i=>'<circle class="tw" style="animation-delay:'+i%7*.3+'s" cx="'+i*197%1200+'" cy="'+i*83%300+'" r="'+(.8+i%3*.4)+'" fill="#cfd6ff"/>')
++rise(.1,'<circle cx="950" cy="150" r="130" fill="#f26a3d" opacity=".12"/><circle cx="950" cy="150" r="60" fill="#ffb45c" opacity=".85"/>')
++rise(.25,R(17,i=>{const h=80+i*47%190,x=i*72;return'<rect x="'+x+'" y="'+(530-h)+'" width="56" height="'+(h+80)+'" fill="'+(i%2?'#1b1f45':'#232452')+'"/>'+R(Math.floor(h/28),j=>(i+j)%3?'':'<rect x="'+(x+10)+'" y="'+(546-h+j*26)+'" width="36" height="3" fill="#35e0c2" opacity=".35"/>')}))
++rise(.45,line('#35e0c2',470)+line('#f26a3d',520))
++rise(.6,'<path d="M0 500Q300 455 600 505T1200 480V600H0Z" fill="#0b0d22"/><path d="M0 560Q350 525 700 565T1200 545V600H0Z" fill="#060817"/>');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,at=(ms,fn)=>setTimeout(fn,still?0:ms);
+at(2500,()=>B.remove('intro'));at(3000,()=>B.add('ready'));
+$('start').onclick=()=>{$('start').disabled=true;B.add('go','walk');at(1500,()=>{B.remove('walk');B.add('whisper')});at(3200,()=>B.add('freeze'));at(4700,()=>B.add('done'))};
+$('know').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').close();
+async function checkDeck(f){if(!/\.pptx?$/i.test(f.name))throw 'Only .ppt or .pptx is accepted. Save your deck as PowerPoint.';if(f.size>50*1048576)throw 'Deck is over 50 MB. Compress its images and try again.';const h=new Uint8Array(await f.slice(0,2).arrayBuffer());if(!(h[0]==80&&h[1]==75||h[0]==208&&h[1]==207))throw 'This is not a real PowerPoint file. Renaming a PDF will not work.'}
+function checkVideo(f){return new Promise((yes,no)=>{if(!/\.(mp4|mov)$/i.test(f.name))return no('Use an MP4 or MOV file.');if(f.size>200*1048576)return no('Video is over 200 MB. Export at a lower bitrate.');const v=$('prev');v.onloadedmetadata=()=>{if(v.videoWidth!=1080||v.videoHeight!=1920)return no('Your video is '+v.videoWidth+' × '+v.videoHeight+'. Export it at 1080 × 1920.');if(!(v.duration<61))return no('Your video is '+Math.ceil(v.duration)+' seconds. Trim it below 61.');v.hidden=false;yes()};v.onerror=()=>no('This browser cannot read the video. Export it as MP4 (H.264).');v.preload='auto';v.src=URL.createObjectURL(f)})}
+const b64=blob=>new Promise((yes,no)=>{const r=new FileReader();r.onload=()=>yes(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function call(body){const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(j.error)throw j.error;return j}
+async function send(kind,before,total){const f=files[kind];if(done.has(f))return;const {id}=await call({action:'start',kind,team:team(),leader:leader(),fileName:f.name,size:f.size});for(let o=0;o<f.size;o+=CHUNK){progress((before+o)/total);await call({action:'chunk',id,offset:o,data:await b64(f.slice(o,o+CHUNK))})}done.add(f)}
+for(const [kind,n,check] of [['deck',1,checkDeck],['video',2,checkVideo]]){$(kind).onchange=async()=>{const f=$(kind).files[0];delete files[kind];$('msg').textContent='';if(!f)return;try{await check(f);files[kind]=f;$('t'+n).textContent='✓ '+f.name}catch(e){$('msg').textContent=e;$('t'+n).textContent='Choose another file'}}}
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg');if(!team()||!leader())return m.textContent='Enter your team name and leader name.';if(!files.deck||!files.video)return m.textContent='Add both the pitch deck and the video.';if(!SCRIPT_URL)return m.textContent='Uploads are not open yet. Please check back soon.';
+$('send').disabled=true;onbeforeunload=()=>true;try{const d=files.deck.size,t=d+files.video.size;await send('deck',0,t);await send('video',d,t);onbeforeunload=null;m.textContent='Submitted. BizCon has your idea.';$('send').textContent='Submitted'}catch(err){$('send').disabled=false;m.textContent='Upload failed. '+(typeof err=='string'?err:'Check your connection and submit again.')}};
+</script></body></html>
