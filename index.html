@@ -63,7 +63,7 @@ dialog{max-width:420px;width:calc(100% - 32px);padding:26px;border-radius:22px;b
 <video id="prev" muted playsinline></video><button id="send">Submit my idea</button><button type="button" id="know">Know rules</button><p id="msg" role="status"></p></form>
 <dialog id="rules"><h2>BizCon 2026 rules</h2><ul><li>Teams of 2 to 4 members.</li><li>Entry fee: duo ₹299, trio ₹349, squad ₹399.</li><li>Prize pool: ₹50,000. Event date: 19 December 2026.</li><li>Pitch deck: .ppt or .pptx only, no PDF, up to 50 MB.</li><li>Video: vertical 1080 × 1920, under 61 seconds, MP4 or MOV, up to 200 MB.</li><li>Submit the deck and video together.</li></ul><button id="close">Got it</button></dialog>
 <script>
-const SCRIPT_URL='https://docs.google.com/spreadsheets/d/1BImi68fgts3OYWveA6rK43k4gnq0bYblDcYTgZemZaU/edit';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzJFXbPbaOONkf9N8L88_G9NrJBTy9gdEI4aMSTiJ4fjwRaLYWSMt3sumahj_cHWRyd/exec';
 const CHUNK=8*1048576,$=i=>document.getElementById(i),files={},done=new Set(),B=document.body.classList;
 const team=()=>$('team').value.trim(),leader=()=>$('leader').value.trim();
 const progress=p=>$('msg').textContent='Uploading: '+Math.round(p*100)+'%';
