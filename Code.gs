@@ -62,7 +62,7 @@ function start(d) {
   const ext = String(d.fileName).match(rule.ext);
   if (!ext || !(d.size > 0 && d.size <= rule.mb * 1048576)) throw new Error('File type or size is not allowed.');
   const n = numberFor(idea, leader);
-  const name = ('000' + n).slice(-3) + '_' + idea + '_' + leader + ext[0].toLowerCase();
+  const name = team + '_' + leader + ext[0].toLowerCase();
   const res = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
     method: 'post',
     contentType: 'application/json',
